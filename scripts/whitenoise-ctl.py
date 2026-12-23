@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Control the white-noise mpv player over its JSON IPC socket.
+"""Control the gamma-wave mpv player over its JSON IPC socket.
 
 Single source of truth for playback: mpv itself is queried for the real
 state, so callers (i3 keybind, pomodoro timer) cannot desync it.
@@ -20,7 +20,7 @@ SOCKET = os.environ.get("WHITENOISE_SOCKET", "/tmp/mpv-whitenoise")
 PID_FILE = os.environ.get("WHITENOISE_PID_FILE", "/tmp/mpv-whitenoise.pid")
 STATE_FILE = os.environ.get("WHITENOISE_STATE_FILE", "/tmp/whitenoise.state")
 AUDIO_FILE = os.environ.get(
-    "WHITENOISE_AUDIO", os.path.expanduser("~/Music/white_noise.opus")
+    "WHITENOISE_AUDIO", os.path.expanduser("~/Music/gamma_waves.opus")
 )
 
 
@@ -109,7 +109,7 @@ def stop_player():
 
 
 def spawn():
-    """Start the looping white-noise player and wait for its IPC socket."""
+    """Start the looping gamma-wave player and wait for its IPC socket."""
     stop_player()
     with open(os.devnull, "w") as devnull:
         process = subprocess.Popen(
@@ -136,7 +136,7 @@ def spawn():
 
 
 def play():
-    """Ensure white noise is playing: spawn or unpause as needed."""
+    """Ensure gamma waves are playing: spawn or unpause as needed."""
     current = status()
     if current == "stopped":
         spawn()
@@ -147,7 +147,7 @@ def play():
 
 
 def pause():
-    """Ensure white noise is paused (no-op when already stopped)."""
+    """Ensure gamma waves are paused (no-op when already stopped)."""
     current = status()
     if current == "playing":
         request(["set_property", "pause", True])
